@@ -10,7 +10,7 @@ indent guides for [vis](https://github.com/martanne/vis), like indent-blankline.
 
 ### install
 
-needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch) (on arch, [vis-plugins' `pkgbuild/`](https://github.com/w0x7y/vis-plugins/tree/main/pkgbuild) builds it as a package). on stock vis it draws nothing
+needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch) (on arch, [vis-plugins-w0x7y's `pkgbuild/`](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/pkgbuild) builds it as a package). on stock vis it draws nothing
 
 ```sh
 git clone https://github.com/w0x7y/vis-indent-guides ~/.config/vis/plugins/vis-indent-guides
