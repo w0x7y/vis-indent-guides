@@ -2,13 +2,7 @@
 
 indent guides for [vis](https://github.com/martanne/vis), like indent-blankline.nvim: a `│` at each indent level of the lines on screen
 
-```lua
-for i = 1, n do
-│ if i % 2 == 0 then
-│ │ print(i)
-│ end
-end
-```
+![indent guides in a lua file](screenshots/guides.png)
 
 - a level is `tabwidth` cells, and a tab reaches the next tab stop
 - a blank line takes the smaller indent of the lines around it, so guides end with their block
