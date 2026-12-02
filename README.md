@@ -4,6 +4,10 @@ indent guides for [vis](https://github.com/martanne/vis), like indent-blankline.
 
 ![indent guides in a lua file](screenshots/guides.png)
 
+on stock vis (shaded cells, no patch needed):
+
+![indent guides on stock vis: softly shaded indent columns in a lua file](screenshots/stock.png)
+
 - a level is `tabwidth` cells, and a tab reaches the next tab stop
 - a blank line takes the smaller indent of the lines around it, so guides end with their block
 - stock vis shades one cell at each level. with the patch, the glyph sits over the cell and keeps the cursor line's and the selection's background
