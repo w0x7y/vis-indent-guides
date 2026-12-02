@@ -1,5 +1,5 @@
 -- vis-indent-guides: a line at each indent level, like indent-blankline.nvim.
--- Draws with win:text_pos, from vis-gitsigns' patches/text_pos.patch: stock vis gets none
+-- Draws a glyph with win:text_pos or shades the cell on stock vis.
 local ui = vis.ui
 
 local function define_style(win, id, spec)
@@ -58,7 +58,13 @@ local function draw(win)
   local tabwidth = math.max(1, win.options.tabwidth or 8)
   local lines = win.file.lines
   local count = #lines
-  define_style(win, STYLE, M.style)
+  local text_pos = win.text_pos
+  local style = M.style
+  if not text_pos then
+    local color = style:match("back:([^,]+)") or style:match("fore:([^,]+)") or "#404040"
+    style = "back:" .. color
+  end
+  define_style(win, STYLE, style)
   local row = 0
   for n = viewport.lines.start, math.min(viewport.lines.finish, count) do
     if row >= viewport.height then
@@ -67,7 +73,11 @@ local function draw(win)
     local line = lines[n] or ""
     local ind = indent(line, tabwidth) or blank_indent(lines, count, n, tabwidth)
     for col = 0, math.min(ind, vw) - 1, tabwidth do
-      win:text_pos(STYLE, sidebar + col, row, M.char)
+      if text_pos then
+        text_pos(win, STYLE, sidebar + col, row, M.char)
+      else
+        win:style_pos(STYLE, sidebar + col, row)
+      end
     end
     row = row + 1 + math.floor(width(line, tabwidth) / vw)
   end
@@ -75,7 +85,7 @@ end
 
 vis.events.subscribe(vis.events.UI_DRAW, function()
   for win in vis:windows() do
-    if win.text_pos and win.viewport.width > 0 then
+    if win.viewport.width > 0 then
       draw(win)
     end
   end

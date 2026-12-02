@@ -6,11 +6,11 @@ indent guides for [vis](https://github.com/martanne/vis), like indent-blankline.
 
 - a level is `tabwidth` cells, and a tab reaches the next tab stop
 - a blank line takes the smaller indent of the lines around it, so guides end with their block
-- drawn over the cells, keeping the cursor line's and the selection's background
+- stock vis shades one cell at each level. with the patch, the glyph sits over the cell and keeps the cursor line's and the selection's background
 
 ### install
 
-needs a vis with `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch) (on arch, [vis-plugins-w0x7y's `pkgbuild/`](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/pkgbuild) builds it as a package). on stock vis it draws nothing
+works on stock vis. drawing the `│` glyph uses `win:text_pos`, from [vis-gitsigns' patch](https://github.com/w0x7y/vis-gitsigns/blob/main/patches/text_pos.patch) (on arch, [vis-plugins-w0x7y's `pkgbuild/`](https://github.com/w0x7y/vis-plugins-w0x7y/tree/main/pkgbuild) builds it as a package).
 
 ```sh
 git clone https://github.com/w0x7y/vis-indent-guides ~/.config/vis/plugins/vis-indent-guides
@@ -30,6 +30,8 @@ guides.char = "│"               -- or "▏", "┆"
 guides.style = "fore:#444b59"   -- default "dim"
 guides.scan = 100               -- how far a blank line looks for the lines around it
 ```
+
+stock vis uses the style's background color, its foreground if set, or grey.
 
 ### limits
 
