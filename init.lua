@@ -13,9 +13,25 @@ local M = {}
 
 M.char = "│"
 M.style = "dim" -- the theme sets a color
+M.background = nil -- stock vis: cell color, defaults to M.style's back/fore or "#404040"
+M.opacity = 0.35 -- stock vis: how much of the color a shaded cell keeps over M.base, 0 to 1
+M.base = nil -- stock vis: editor background to fade into, as #rrggbb (the theme sets it)
 M.scan = 100 -- how far a blank line looks up and down for its neighbors' indent
 
 local STYLE = ui.style_push and ui:style_push() or 61
+
+local function hex(s)
+  return type(s) == "string" and s:match("^#%x%x%x%x%x%x$") ~= nil
+end
+
+local function mix(a, b, t)
+  local out = "#"
+  for i = 2, 6, 2 do
+    local x, y = tonumber(a:sub(i, i + 1), 16), tonumber(b:sub(i, i + 1), 16)
+    out = out .. string.format("%02x", math.floor(x + (y - x) * t + 0.5))
+  end
+  return out
+end
 
 -- A line's width in cells, tabs to the next stop, to follow wrapped lines
 local function width(line, tabwidth)
@@ -61,7 +77,16 @@ local function draw(win)
   local text_pos = win.text_pos
   local style = M.style
   if not text_pos then
-    local color = style:match("back:([^,]+)") or style:match("fore:([^,]+)") or "#404040"
+    local opacity = math.max(0, math.min(1, M.opacity))
+    if opacity == 0 then
+      return
+    end
+    local color = M.background or style:match("back:([^,]+)") or style:match("fore:([^,]+)") or "#404040"
+    local base = M.base
+      or (vis.lexers and type(vis.lexers.STYLE_DEFAULT) == "string" and vis.lexers.STYLE_DEFAULT:match("back:(#%x%x%x%x%x%x)"))
+    if hex(color) and hex(base) then
+      color = mix(base, color, opacity)
+    end
     style = "back:" .. color
   end
   define_style(win, STYLE, style)

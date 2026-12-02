@@ -28,10 +28,13 @@ require("plugins/vis-indent-guides")
 local guides = require("plugins/vis-indent-guides")
 guides.char = "│"               -- or "▏", "┆"
 guides.style = "fore:#444b59"   -- default "dim"
+guides.background = "#444b59"   -- stock vis: cell color (defaults to style's back/fore or #404040)
+guides.opacity = 0.35           -- stock vis: 0 = invisible, 1 = solid over guides.base
+guides.base = "#23272e"         -- stock vis: editor background to fade into (themes set this)
 guides.scan = 100               -- how far a blank line looks for the lines around it
 ```
 
-stock vis uses the style's background color, its foreground if set, or grey.
+stock vis uses `guides.background` (or `guides.style`'s background/foreground, else `#404040`) faded into `guides.base` by `guides.opacity`.
 
 ### limits
 
